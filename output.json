@@ -54,64 +54,64 @@
   "recommendations": [
     {
       "id": "rec-01",
-      "action": "scale_out_compute_instances",
+      "action": "scaler_horizontalement_instances",
       "target": "compute",
       "parameters": {
-        "min_replicas": "3",
-        "max_replicas": "10",
-        "cpu_target_utilization": "70%"
+        "min_replicas": 4,
+        "target_cpu_utilization_percent": 70
       },
-      "benefit_estimate": "Réduction de la charge CPU de 99% à moins de 70%"
+      "benefit_estimate": "Baisse de la charge CPU max de 99% à environ 65%"
     },
     {
       "id": "rec-02",
-      "action": "increase_memory_limits",
+      "action": "augmenter_ram_instances",
       "target": "compute",
       "parameters": {
-        "ram_allocation": "16Gi",
-        "gc_tuning": "enabled"
+        "memory_limit": "16Gi",
+        "heap_size_max": "12Gi"
       },
-      "benefit_estimate": "Baisse du taux d'utilisation mémoire de 92% à 70% et élimination des crashs OOM"
+      "benefit_estimate": "Diminution du taux d'utilisation mémoire de 92% à 60%"
     },
     {
       "id": "rec-03",
-      "action": "implement_redis_caching",
+      "action": "implementer_cache_reponses",
       "target": "cache",
       "parameters": {
-        "cache_ttl_seconds": "3600",
-        "eviction_policy": "allkeys-lru"
+        "cache_engine": "redis",
+        "default_ttl_seconds": 300
       },
-      "benefit_estimate": "Diminution de la latence de 384ms à moins de 120ms"
+      "benefit_estimate": "Réduction de la latence applicative de 384ms à moins de 80ms"
     },
     {
       "id": "rec-04",
-      "action": "purge_logs_and_expand_volume",
+      "action": "purger_et_etendre_stockage",
       "target": "disk",
       "parameters": {
-        "log_retention_days": "7",
-        "volume_add_size_gb": "200"
+        "log_retention_days": 7,
+        "auto_expand_gb": 200
       },
-      "benefit_estimate": "Libération de 30% d'espace disque (réduction de 97% à 67%)"
+      "benefit_estimate": "Réduction du taux d'occupation disque de 97% à 55%"
     },
     {
       "id": "rec-05",
-      "action": "enable_circuit_breaker",
+      "action": "activer_circuit_breaker",
       "target": "api_gateway",
       "parameters": {
-        "failure_threshold_percent": "50",
-        "open_state_duration_ms": "10000"
+        "failure_rate_threshold_percent": 5,
+        "retry_attempts": 3,
+        "timeout_ms": 2000
       },
-      "benefit_estimate": "Chute du taux d'erreur de 0.13 à moins de 0.01"
+      "benefit_estimate": "Diminution du taux d'erreur de 0.13 à moins de 0.01"
     },
     {
       "id": "rec-06",
-      "action": "rebalance_physical_workloads",
+      "action": "repartir_charge_noeud",
       "target": "hardware",
       "parameters": {
         "fan_profile": "performance",
-        "power_capping_watts": "250"
+        "thermal_drain_threshold_celsius": 80
       },
-      "benefit_estimate": "Baisse de la température matérielle de 89°C à moins de 68°C"
+      "benefit_estimate": "Réduction de la température matérielle de 89°C à sous 65°C"
     }
   ],
   "service_status_summary": {
