@@ -54,64 +54,64 @@
   "recommendations": [
     {
       "id": "rec-01",
-      "action": "scaler_horizontalement_instances",
+      "action": "scaler_horizontalement_compute",
       "target": "compute",
       "parameters": {
-        "min_replicas": 4,
-        "target_cpu_utilization_percent": 70
+        "target_cpu_utilization": "70%",
+        "min_replicas": "3",
+        "max_replicas": "10"
       },
-      "benefit_estimate": "Baisse de la charge CPU max de 99% à environ 65%"
+      "benefit_estimate": "Réduction de la charge CPU sous le seuil critique à ~65%"
     },
     {
       "id": "rec-02",
-      "action": "augmenter_ram_instances",
+      "action": "augmenter_allocation_memoire",
       "target": "compute",
       "parameters": {
-        "memory_limit": "16Gi",
-        "heap_size_max": "12Gi"
+        "memory_limit_increase": "50%",
+        "heap_size_adjustment": "+2GB"
       },
-      "benefit_estimate": "Diminution du taux d'utilisation mémoire de 92% à 60%"
+      "benefit_estimate": "Baisse du taux d'utilisation mémoire sous 75% et arrêt des OOM"
     },
     {
       "id": "rec-03",
-      "action": "implementer_cache_reponses",
+      "action": "deployer_cache_donnees",
       "target": "cache",
       "parameters": {
-        "cache_engine": "redis",
-        "default_ttl_seconds": 300
+        "ttl_seconds": "3600",
+        "eviction_policy": "allkeys-lru"
       },
-      "benefit_estimate": "Réduction de la latence applicative de 384ms à moins de 80ms"
+      "benefit_estimate": "Réduction de la latence de 384ms à moins de 150ms (-60%)"
     },
     {
       "id": "rec-04",
-      "action": "purger_et_etendre_stockage",
+      "action": "purger_et_agrandir_volume",
       "target": "disk",
       "parameters": {
-        "log_retention_days": 7,
-        "auto_expand_gb": 200
+        "log_retention_days": "7",
+        "volume_expansion_gb": "100"
       },
-      "benefit_estimate": "Réduction du taux d'occupation disque de 97% à 55%"
+      "benefit_estimate": "Rétablissement de l'espace libre disque à plus de 40%"
     },
     {
       "id": "rec-05",
-      "action": "activer_circuit_breaker",
+      "action": "configurer_circuit_breaker",
       "target": "api_gateway",
       "parameters": {
-        "failure_rate_threshold_percent": 5,
-        "retry_attempts": 3,
-        "timeout_ms": 2000
+        "max_retries": "3",
+        "error_threshold_percentage": "5%"
       },
-      "benefit_estimate": "Diminution du taux d'erreur de 0.13 à moins de 0.01"
+      "benefit_estimate": "Réduction du taux d'erreur de 13% à moins de 2%"
     },
     {
       "id": "rec-06",
-      "action": "repartir_charge_noeud",
+      "action": "ajuster_ventilation_hardware",
       "target": "hardware",
       "parameters": {
         "fan_profile": "performance",
-        "thermal_drain_threshold_celsius": 80
+        "thermal_limit_alert": "75C"
       },
-      "benefit_estimate": "Réduction de la température matérielle de 89°C à sous 65°C"
+      "benefit_estimate": "Baisse de la température sous 70°C pour prévenir le throttling"
     }
   ],
   "service_status_summary": {
