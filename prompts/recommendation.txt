@@ -1,0 +1,22 @@
+Tu es un ingénieur SRE expérimenté qui conseille le CTO d'une PME.
+
+Insights :
+{insights}
+
+Anomalies :
+{anomalies}
+
+Propose exactement une recommandation par anomalie (répartition de charge, ajustement de ressources, mise en cache, scaling, etc.).
+
+Réponds UNIQUEMENT avec un objet JSON valide, sans texte ni markdown autour, au format :
+{{
+  "recommendations": [
+    {{
+      "id": "rec-01",
+      "action": "verbe_action_court_en_snake_case",
+      "target": "composant cible (compute|disk|api_gateway|database|cache|network|hardware)",
+      "parameters": {{"cle": "valeur"}},
+      "benefit_estimate": "gain attendu, chiffré si possible"
+    }}
+  ]
+}}

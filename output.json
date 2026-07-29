@@ -1,0 +1,126 @@
+{
+  "timestamp": "2023-10-11T21:30:00Z",
+  "insights": {
+    "average_latency_ms": 156.018,
+    "max_cpu_usage": 99,
+    "max_memory_usage": 92,
+    "error_rate": 0.0316,
+    "uptime_seconds": 1258200
+  },
+  "anomalies": [
+    {
+      "metric": "cpu_usage",
+      "value": 99,
+      "threshold": 80,
+      "severity": "medium",
+      "description": "Utilisation CPU excessive (99% observé, seuil 80%)."
+    },
+    {
+      "metric": "memory_usage",
+      "value": 92,
+      "threshold": 80,
+      "severity": "medium",
+      "description": "Utilisation mémoire excessive (92% observé, seuil 80%)."
+    },
+    {
+      "metric": "latency_ms",
+      "value": 384,
+      "threshold": 200,
+      "severity": "high",
+      "description": "Latence applicative élevée (384ms observé, seuil 200ms)."
+    },
+    {
+      "metric": "disk_usage",
+      "value": 97,
+      "threshold": 85,
+      "severity": "medium",
+      "description": "Espace disque proche de la saturation (97% observé, seuil 85%)."
+    },
+    {
+      "metric": "error_rate",
+      "value": 0.13,
+      "threshold": 0.05,
+      "severity": "high",
+      "description": "Taux d'erreur anormalement élevé (0.13 observé, seuil 0.05)."
+    },
+    {
+      "metric": "temperature_celsius",
+      "value": 89,
+      "threshold": 75,
+      "severity": "medium",
+      "description": "Température matérielle élevée (89°C observé, seuil 75°C)."
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "rec-01",
+      "action": "scale_out_compute_instances",
+      "target": "compute",
+      "parameters": {
+        "min_replicas": "3",
+        "max_replicas": "10",
+        "cpu_target_utilization": "70%"
+      },
+      "benefit_estimate": "Réduction de la charge CPU de 99% à moins de 70%"
+    },
+    {
+      "id": "rec-02",
+      "action": "increase_memory_limits",
+      "target": "compute",
+      "parameters": {
+        "ram_allocation": "16Gi",
+        "gc_tuning": "enabled"
+      },
+      "benefit_estimate": "Baisse du taux d'utilisation mémoire de 92% à 70% et élimination des crashs OOM"
+    },
+    {
+      "id": "rec-03",
+      "action": "implement_redis_caching",
+      "target": "cache",
+      "parameters": {
+        "cache_ttl_seconds": "3600",
+        "eviction_policy": "allkeys-lru"
+      },
+      "benefit_estimate": "Diminution de la latence de 384ms à moins de 120ms"
+    },
+    {
+      "id": "rec-04",
+      "action": "purge_logs_and_expand_volume",
+      "target": "disk",
+      "parameters": {
+        "log_retention_days": "7",
+        "volume_add_size_gb": "200"
+      },
+      "benefit_estimate": "Libération de 30% d'espace disque (réduction de 97% à 67%)"
+    },
+    {
+      "id": "rec-05",
+      "action": "enable_circuit_breaker",
+      "target": "api_gateway",
+      "parameters": {
+        "failure_threshold_percent": "50",
+        "open_state_duration_ms": "10000"
+      },
+      "benefit_estimate": "Chute du taux d'erreur de 0.13 à moins de 0.01"
+    },
+    {
+      "id": "rec-06",
+      "action": "rebalance_physical_workloads",
+      "target": "hardware",
+      "parameters": {
+        "fan_profile": "performance",
+        "power_capping_watts": "250"
+      },
+      "benefit_estimate": "Baisse de la température matérielle de 89°C à moins de 68°C"
+    }
+  ],
+  "service_status_summary": {
+    "online": [
+      "database",
+      "api_gateway",
+      "cache"
+    ],
+    "degraded": [],
+    "offline": []
+  }
+}
