@@ -54,64 +54,62 @@
   "recommendations": [
     {
       "id": "rec-01",
-      "action": "scaler_horizontalement_compute",
+      "action": "scale_out_instances",
       "target": "compute",
       "parameters": {
-        "target_cpu_utilization": "70%",
-        "min_replicas": "3",
-        "max_replicas": "10"
+        "min_replicas": "4",
+        "target_cpu_utilization": "70%"
       },
-      "benefit_estimate": "Réduction de la charge CPU sous le seuil critique à ~65%"
+      "benefit_estimate": "Baisse de la charge CPU moyenne sous les 65%"
     },
     {
       "id": "rec-02",
-      "action": "augmenter_allocation_memoire",
+      "action": "upgrade_memory_capacity",
       "target": "compute",
       "parameters": {
-        "memory_limit_increase": "50%",
-        "heap_size_adjustment": "+2GB"
+        "ram_allocation_per_node": "32GB"
       },
-      "benefit_estimate": "Baisse du taux d'utilisation mémoire sous 75% et arrêt des OOM"
+      "benefit_estimate": "Réduction de l'occupation mémoire globale sous le seuil de 70%"
     },
     {
       "id": "rec-03",
-      "action": "deployer_cache_donnees",
+      "action": "deploy_redis_cache",
       "target": "cache",
       "parameters": {
-        "ttl_seconds": "3600",
-        "eviction_policy": "allkeys-lru"
+        "cache_strategy": "write-through",
+        "ttl_seconds": "600"
       },
-      "benefit_estimate": "Réduction de la latence de 384ms à moins de 150ms (-60%)"
+      "benefit_estimate": "Diminution de la latence applicative de 384ms à moins de 100ms"
     },
     {
       "id": "rec-04",
-      "action": "purger_et_agrandir_volume",
+      "action": "purge_and_expand_storage",
       "target": "disk",
       "parameters": {
         "log_retention_days": "7",
-        "volume_expansion_gb": "100"
+        "additional_capacity_gb": "200"
       },
-      "benefit_estimate": "Rétablissement de l'espace libre disque à plus de 40%"
+      "benefit_estimate": "Gain d'au moins 30% d'espace libre et retour sous le seuil critique"
     },
     {
       "id": "rec-05",
-      "action": "configurer_circuit_breaker",
+      "action": "enable_circuit_breaker",
       "target": "api_gateway",
       "parameters": {
-        "max_retries": "3",
-        "error_threshold_percentage": "5%"
+        "failure_rate_threshold": "5%",
+        "wait_duration_in_open_state": "30s"
       },
-      "benefit_estimate": "Réduction du taux d'erreur de 13% à moins de 2%"
+      "benefit_estimate": "Réduction du taux d'erreur applicatif de 13% à moins de 2%"
     },
     {
       "id": "rec-06",
-      "action": "ajuster_ventilation_hardware",
+      "action": "adjust_hardware_cooling",
       "target": "hardware",
       "parameters": {
         "fan_profile": "performance",
-        "thermal_limit_alert": "75C"
+        "power_cap_watts": "120"
       },
-      "benefit_estimate": "Baisse de la température sous 70°C pour prévenir le throttling"
+      "benefit_estimate": "Baisse de la température matérielle de 89°C à un niveau sécurisé < 75°C"
     }
   ],
   "service_status_summary": {
@@ -122,5 +120,44 @@
     ],
     "degraded": [],
     "offline": []
+  },
+  "predictive_analysis": {
+    "cpu_trend": "decreasing",
+    "memory_trend": "decreasing",
+    "latency_trend": "decreasing",
+    "emerging_trends": [
+      "Les métriques de CPU, mémoire et latence affichent toutes une tendance générale à la baisse sur les 500 points d'historique.",
+      "L'infrastructure subit une forte variabilité avec des pics isolés très élevés par rapport aux moyennes observées."
+    ],
+    "failure_risk": [
+      {
+        "ressource": "cpu",
+        "risk_score": 0.8,
+        "horizon": "Court terme (sur pics)",
+        "rationale": "Usage maximal atteignant 99% proche de la saturation totale, malgré une moyenne de 60.668%."
+      },
+      {
+        "ressource": "memory",
+        "risk_score": 0.6,
+        "horizon": "Court terme (sur pics)",
+        "rationale": "Usage maximal atteignant 92%, malgré une moyenne mesurée à 67.628%."
+      },
+      {
+        "ressource": "latency",
+        "risk_score": 0.4,
+        "horizon": "Court terme (sur pics)",
+        "rationale": "Un pic maximal de latence à 384 pour une moyenne de 156.018."
+      }
+    ],
+    "overload_forcast": {
+      "cpu": "Faible risque global en raison de la tendance à la baisse (moyenne 60.668%), mais risque de surcharge temporaire lors des pics (max 99%).",
+      "memory": "Charge globalement maîtrisée (moyenne 67.628%) et en baisse, avec un risque ponctuel de saturation lors des pics (max 92%).",
+      "latency": "Performance moyenne stable (156.018) avec tendance baissière, mais possibilité de dégradations ponctuelles lors des pics (max 384)."
+    },
+    "recommendations": [
+      "Configurer des alertes de seuil critique basées sur les pics (CPU > 90%, Mémoire > 85%) pour intercepter les anomalies ponctuelles.",
+      "Investiguer l'origine des pics maximaux (CPU 99%, Mémoire 92%, Latence 384) afin de lisser la charge de travail.",
+      "Revoir la planification des ressources en capitalisant sur la tendance baissière tout en conservant une marge de sécurité pour absorber les pics."
+    ]
   }
 }

@@ -15,7 +15,6 @@ NUMERIC_FIELDS = [
     "temperature_celsius",
 ]
 
-
 def analyze(state: AppState) -> AppState:
     logs = state["validated_logs"]
 
@@ -39,4 +38,4 @@ def analyze(state: AppState) -> AppState:
         "uptime_seconds": stats["uptime_seconds"]["max"],
     }
 
-    return {**state, "stats": stats, "insights": insights, "latest_entry": latest_entry}
+    return {**state, "stats": stats, "insights": insights, "latest_entry": latest_entry }

@@ -20,3 +20,5 @@ class AppState(TypedDict, total=False):
 
     report: dict[str, Any]
     errors: list[str]
+
+    predictive_analysis: dict[str, str]

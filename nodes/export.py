@@ -12,6 +12,7 @@ def export(state: AppState) -> AppState:
         "anomalies": state["anomalies"],
         "recommendations": state["recommendations"],
         "service_status_summary": state["service_status_summary"],
+        "predictive_analysis": state.get("predictive_analysis", {}),
     }
 
     output_path = state.get("output_path", "output.json")
